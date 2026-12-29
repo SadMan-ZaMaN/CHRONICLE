@@ -1,0 +1,135 @@
+CHRONICLE-KIT · setup instructions (v2.1)
+=========================================
+
+What this folder is
+-------------------
+With this folder in a project, Claude Code becomes the project's chronicler.
+It teaches each idea before building with it, plans the work with you, and
+keeps notes on what was built, how the code works, every mistake and the
+reasoning behind it.
+
+  CHRONICLE.md             The rules. Claude loads them in every session.
+  CHRONICLE-TEMPLATES.md   The file templates. Claude reads them only when it
+                           creates a new chronicle file.
+  setupInstruction.txt     This file.
+
+Keep one clean master copy of this folder somewhere safe, and copy it into
+each project. Don't move your only copy into a project.
+
+
+Start a chronicle in a project (new or old)
+-------------------------------------------
+1. Copy the whole CHRONICLE-KIT folder into the project's root folder (the
+   folder that holds .git, the README, package.json and so on). Keep the name
+   CHRONICLE-KIT.
+
+2. Open Claude Code in that project and say:
+
+       Read CHRONICLE-KIT/CHRONICLE.md and set up the chronicle.
+
+3. Answer its questions. They come in one message. One of them asks whether
+   the notes are committed to git or kept on this computer only.
+
+4. During setup, Claude:
+   - adds this line to the project's CLAUDE.md, creating the file if there
+     isn't one:
+
+         @CHRONICLE-KIT/CHRONICLE.md
+
+     That line makes every later session load the rules by itself.
+   - creates the chronicle/ folder, where all the notes go.
+   - if you chose "local only": adds chronicle/, CHRONICLE-KIT/ and CLAUDE.md
+     (if that line is all it holds) to .git/info/exclude, so git never shows
+     them. That file is never committed.
+
+From then on, just work. Say "plan it", "go", "where are we?" and so on. The
+full list is under "Things I can say" at the top of CHRONICLE.md.
+
+By hand instead: put the line @CHRONICLE-KIT/CHRONICLE.md in CLAUDE.md
+yourself, open Claude Code and say "set up the chronicle". Same result.
+
+
+Check that the rules are loaded
+-------------------------------
+CLAUDE.md is read when a session starts. In a new session, run
+
+    /context all
+
+and look for CHRONICLE.md in the list under "Memory files".
+
+
+Upgrade a project that has an older copy
+----------------------------------------
+Older versions were loose files in the project root (CHRONICLE.md, and in
+v2.1 also CHRONICLE-TEMPLATES.md), loaded by the line @CHRONICLE.md in
+CLAUDE.md.
+
+1. Copy the CHRONICLE-KIT folder into the project root.
+2. Say:
+
+       Switch this project to CHRONICLE-KIT.
+
+   Claude first shows how the old CHRONICLE.md differs from the kit, in case
+   you changed it in that project. Then it changes the line in CLAUDE.md to
+   @CHRONICLE-KIT/CHRONICLE.md, and removes the old files only when you say
+   so.
+3. If the old files were kept out of git (in .git/info/exclude or
+   .gitignore), CHRONICLE-KIT/ needs the same. Claude adds it to
+   .git/info/exclude; .gitignore is a committed file, so that one is yours.
+4. Optional: say "Bring the chronicle up to v2.1." Claude reads "What changed
+   in v2.1" at the end of CHRONICLE-TEMPLATES.md and adds what's missing,
+   such as numbers.md and scripts/check_links.py. The notes you already have
+   stay as they are.
+
+
+Update the kit later
+--------------------
+Edit your master copy. Then copy CHRONICLE.md and CHRONICLE-TEMPLATES.md over
+the ones in each project's CHRONICLE-KIT folder. The next session uses the new
+rules. The notes in chronicle/ are not touched.
+
+
+One copy for all projects (optional)
+------------------------------------
+Instead of a copy in every project, you can keep a single folder at
+
+    C:\Users\<you>\.claude\CHRONICLE-KIT        (written ~/.claude/CHRONICLE-KIT)
+
+and put this line in each project's CLAUDE.md instead:
+
+    @~/.claude/CHRONICLE-KIT/CHRONICLE.md
+
+Then one edit reaches every project. What it costs:
+- The first time a project imports a file from outside itself, Claude Code
+  shows a dialog asking you to allow it. Say yes. If you decline, the import
+  stays off and the dialog doesn't come back.
+- Claude may ask permission to read the templates, because they are outside
+  the project. To allow it once and for all, add this rule with /permissions:
+
+      Read(~/.claude/CHRONICLE-KIT/**)
+
+- Anyone else who works on the project won't have that folder.
+- If the path has spaces, put a backslash before each space. Quotes don't
+  work.
+
+
+Naming rules
+------------
+- Don't rename the folder to "chronicle" or "CHRONICLE". The notes folder is
+  chronicle/, and Windows and macOS treat CHRONICLE and chronicle as the same
+  folder, so the rules and the notes would end up mixed together.
+- If you rename it to anything else, change the line in CLAUDE.md to match.
+
+
+If something goes wrong
+-----------------------
+- Claude doesn't follow the rules: check that the line in CLAUDE.md matches
+  the folder's real path, then start a new session.
+- Claude says CHRONICLE-TEMPLATES.md is missing: the folder was copied
+  without it. Copy the whole folder again.
+- You want to check the links in the notes: from the project root, run
+
+      python chronicle/scripts/check_links.py .
+
+  It lists every broken link and heading anchor, and reports 0 broken when
+  all is well.
