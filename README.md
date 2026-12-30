@@ -2,7 +2,7 @@
 
 *A kit for [Claude Code](https://claude.com/claude-code) that turns any project into notes you can learn from: the story, the code, the mistakes, and why each choice was made.*
 
-`v2.1`
+`v2.2`
 
 ## Why
 
@@ -35,7 +35,10 @@ More detail, including upgrading an older chronicle: `setupInstruction.txt`.
 | File | What it is |
 |---|---|
 | `CHRONICLE.md` | the rules; Claude loads them in every session |
+| `CHRONICLE-SETUP.md` | setting up, merging old notes, upgrading |
+| `CHRONICLE-WRITING.md` | how Claude writes the notes |
 | `CHRONICLE-TEMPLATES.md` | the templates for each kind of note, read one at a time |
+| `check_chronicle.py` | finds broken links and shows what's being neglected (Python 3) |
 | `setupInstruction.txt` | setup steps, for you |
 
 You need Claude Code. Python 3 for the link checker.
@@ -46,6 +49,7 @@ Most versions grew out of using the previous one on a real project. Dates are wh
 
 | Version | Date | What changed |
 |---|---|---|
+| v2.2 | 2026-12-20 | After a real project ended up with 137,793 words of notes and no chapters: `practice.md` and two questions after every step, a phase isn't done until its chapter exists, length limits, separate setup and writing guides, and `check_chronicle.py`. |
 | v2.1 | 2026-12-13 | Becomes a `CHRONICLE-KIT` folder, with the templates in their own file. Three depths of notes, a safe way to merge old notes, surprises first in reports, a link checker and `numbers.md`. |
 | v2.0 | 2026-12-11 | Claude teaches each idea before building with it, plans the work with me in a roadmap of phases and steps ("plan it", "go"), and ends every piece of work with a short report. |
 | v1.0 | 2026-12-11 | The first version: one file. Claude records, in the order it happened, what was built and how, every mistake and the reasoning behind it, and each concept the project needed. |

@@ -1,4 +1,4 @@
-CHRONICLE-KIT · setup instructions (v2.1)
+CHRONICLE-KIT · setup instructions (v2.2)
 =========================================
 
 What this folder is
@@ -9,9 +9,11 @@ keeps notes on what was built, how the code works, every mistake and the
 reasoning behind it.
 
   CHRONICLE.md             The rules. Claude loads them in every session.
-  CHRONICLE-TEMPLATES.md   The file templates. Claude reads them only when it
-                           creates a new chronicle file.
-  setupInstruction.txt     This file.
+  CHRONICLE-SETUP.md       How to set up, merge old notes or upgrade.
+  CHRONICLE-WRITING.md     How to write the notes.
+  CHRONICLE-TEMPLATES.md   The file templates, read one at a time.
+  check_chronicle.py       Finds broken links and neglected parts.
+  setupInstruction.txt     This file, for you.
 
 Keep one clean master copy of this folder somewhere safe, and copy it into
 each project. Don't move your only copy into a project.
@@ -60,9 +62,9 @@ and look for CHRONICLE.md in the list under "Memory files".
 
 Upgrade a project that has an older copy
 ----------------------------------------
-Older versions were loose files in the project root (CHRONICLE.md, and in
-v2.1 also CHRONICLE-TEMPLATES.md), loaded by the line @CHRONICLE.md in
-CLAUDE.md.
+v2.0 was a loose CHRONICLE.md in the project root, loaded by the line
+@CHRONICLE.md in CLAUDE.md. v2.1 was already a CHRONICLE-KIT folder: for that
+one, note any Settings you changed, replace the folder, then go to step 4.
 
 1. Copy the CHRONICLE-KIT folder into the project root.
 2. Say:
@@ -76,17 +78,16 @@ CLAUDE.md.
 3. If the old files were kept out of git (in .git/info/exclude or
    .gitignore), CHRONICLE-KIT/ needs the same. Claude adds it to
    .git/info/exclude; .gitignore is a committed file, so that one is yours.
-4. Optional: say "Bring the chronicle up to v2.1." Claude reads "What changed
-   in v2.1" at the end of CHRONICLE-TEMPLATES.md and adds what's missing,
-   such as numbers.md and scripts/check_links.py. The notes you already have
-   stay as they are.
+4. Say "Upgrade the chronicle to v2.2." Claude follows "Upgrading" in
+   CHRONICLE-SETUP.md. The notes you already have stay as they are.
 
 
 Update the kit later
 --------------------
-Edit your master copy. Then copy CHRONICLE.md and CHRONICLE-TEMPLATES.md over
-the ones in each project's CHRONICLE-KIT folder. The next session uses the new
-rules. The notes in chronicle/ are not touched.
+Edit your master copy. Then copy its files over the ones in each project's
+CHRONICLE-KIT folder, but keep that project's own Settings table in
+CHRONICLE.md. Copy check_chronicle.py to chronicle/scripts/ too. The next
+session uses the new rules. The notes in chronicle/ are not touched.
 
 
 One copy for all projects (optional)
@@ -100,6 +101,8 @@ and put this line in each project's CLAUDE.md instead:
     @~/.claude/CHRONICLE-KIT/CHRONICLE.md
 
 Then one edit reaches every project. What it costs:
+- Settings are shared, so put project-specific ones in that project's
+  CLAUDE.md, under the line.
 - The first time a project imports a file from outside itself, Claude Code
   shows a dialog asking you to allow it. Say yes. If you decline, the import
   stays off and the dialog doesn't come back.
@@ -127,9 +130,10 @@ If something goes wrong
   the folder's real path, then start a new session.
 - Claude says CHRONICLE-TEMPLATES.md is missing: the folder was copied
   without it. Copy the whole folder again.
-- You want to check the links in the notes: from the project root, run
+- You want to check the notes: from the project root, run
 
-      python chronicle/scripts/check_links.py .
+      python chronicle/scripts/check_chronicle.py
 
-  It lists every broken link and heading anchor, and reports 0 broken when
-  all is well.
+  It lists broken links, then warns about what's being neglected: missing
+  chapters, nothing practised, files that are too long. If the notes folder
+  has another name, add it at the end: check_chronicle.py learn
