@@ -1,4 +1,4 @@
-CHRONICLE-KIT · setup instructions (v2.2)
+CHRONICLE-KIT · setup instructions (v2.3)
 =========================================
 
 What this folder is
@@ -14,6 +14,10 @@ reasoning behind it.
   CHRONICLE-TEMPLATES.md   The file templates, read one at a time.
   check_chronicle.py       Finds broken links and neglected parts.
   setupInstruction.txt     This file, for you.
+  PROMPT-FOR-NEW-PROJECTS.md
+                           Your own working rules for Claude (how to teach
+                           you, honesty, git, privacy). Paste them into a
+                           project's CLAUDE.md. See "Your working rules" below.
 
 Keep one clean master copy of this folder somewhere safe, and copy it into
 each project. Don't move your only copy into a project.
@@ -78,8 +82,9 @@ one, note any Settings you changed, replace the folder, then go to step 4.
 3. If the old files were kept out of git (in .git/info/exclude or
    .gitignore), CHRONICLE-KIT/ needs the same. Claude adds it to
    .git/info/exclude; .gitignore is a committed file, so that one is yours.
-4. Say "Upgrade the chronicle to v2.2." Claude follows "Upgrading" in
-   CHRONICLE-SETUP.md. The notes you already have stay as they are.
+4. Say "Upgrade the chronicle to v2.3." Claude follows "Upgrading" in
+   CHRONICLE-SETUP.md (each version step in turn). The notes you already
+   have stay as they are.
 
 
 Update the kit later
@@ -114,6 +119,19 @@ Then one edit reaches every project. What it costs:
 - Anyone else who works on the project won't have that folder.
 - If the path has spaces, put a backslash before each space. Quotes don't
   work.
+
+
+Your working rules (PROMPT-FOR-NEW-PROJECTS.md)
+-----------------------------------------------
+The kit decides how notes are kept. Your working rules say how Claude works
+with you: teach first, readable code, honesty, never commit, privacy.
+1. Open PROMPT-FOR-NEW-PROJECTS.md and copy the block inside it.
+2. Paste it into the project's CLAUDE.md, ABOVE the line
+   @CHRONICLE-KIT/CHRONICLE.md. Fill in the [brackets].
+3. With the kit in the project, delete the block's "Study notes" section:
+   the chronicle/ folder replaces it. Without the kit, keep it.
+To use the rules in every project at once, put the block in
+C:\Users\<you>\.claude\CLAUDE.md instead (Claude Code reads it everywhere).
 
 
 Naming rules

@@ -64,6 +64,10 @@ Archiving is steps 1, 3 and 5, with everything going to `archive/`.
 
 Compare the project's old `CHRONICLE.md` with this kit and show me anything I changed there, such as Settings. Carry my changes over. Replace files only when I say so.
 
+**From v2.2 to v2.3:**
+1. Nothing to move. From now on, record method and theory choices in `07` too, and end new chapters and concepts with the choices box (T23).
+2. For existing chapters and concepts: add the box when the file is next touched, or all at once if I ask. List the method choices the notes explain but `07` doesn't have, and write those entries first. **Don't rewrite the old notes**; only add the box.
+
 **From v2.0 or v2.1 to v2.2:**
 1. Copy `check_chronicle.py` to the chronicle's `scripts/`. It replaces `check_links.py`. If the notes folder has another name, pass it: `check_chronicle.py learn`.
 2. Create `practice.md` (template T21). Move rows from the old mock-interview or practice log in `11` into it.

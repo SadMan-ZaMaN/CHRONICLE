@@ -10,6 +10,12 @@
 - **One chapter, one or two good stories.** Link the smaller problems instead of retelling them.
 - Keep wrong turns in. Don't invent any.
 
+## ⚖️ Choices ("why this, not that")
+
+- **Method and theory choices are decisions too**: which filter, which statistical test, which metric, which model, how the data was split, what counts as an outlier. Record them in `07` like tool choices. These are the "why this and not that?" questions a professor or interviewer asks first.
+- **End every chapter and concept with the choices box (T23)**: one line per choice the file covered, each linking its `D` entry. I read chapter by chapter, so the reasons must appear where the method is learned, not only in `07`.
+- If a box line has no `D` entry, the decision is missing: write it first.
+
 ## 🧠 Concepts
 
 One sentence → the problem it solves here → plain words, compared with something I know → **a worked example with this project's numbers** → how this project uses it → when it would break, and the alternative → two or three self-test questions → sources.

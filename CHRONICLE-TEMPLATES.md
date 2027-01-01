@@ -4,7 +4,7 @@
 
 *The file templates for [`CHRONICLE.md`](CHRONICLE.md). Claude reads only the one template it needs: search for its `## T…` heading.*
 
-`v2.2` · keep this file in the same folder as `CHRONICLE.md` (`CHRONICLE-KIT/`)
+`v2.3` · keep this file in the same folder as `CHRONICLE.md` (`CHRONICLE-KIT/`)
 
 </div>
 
@@ -25,6 +25,7 @@ Each template shows the structure and the decoration. Fill in the parts in `<…
 | [T9](#t9--04-storynn-milestonemd) | 📖 a chapter | [T20](#t20--numbersmd) | 📊 `numbers.md` |
 | [T10](#t10--05-conceptsnn-conceptmd) | 🧠 a concept | [T21](#t21--practicemd) | 🎓 `practice.md` |
 | [T11](#t11--06-problems-and-mistakesmd) | 🐛 problems | [T22](#t22--readmemd-index-for-images-and-archive) | 🖼️🗄️ folder index |
+| | | [T23](#t23--the-choices-box-at-the-end-of-a-chapter-or-concept) | ⚖️ choices box |
 
 Also here: the [🎨 style reference](#-style-reference) (emoji legend and callouts) and [🆕 what changed](#-what-changed).
 
@@ -398,6 +399,9 @@ Tell it as a story, then show the fix (before and after, side by side) and the p
 
 > 🗣️ **In an interview:** "<the chapter in 30 seconds>"
 
+## ⚖️ Choices in this chapter
+<The T23 box: one line per choice made in this chapter, each linking its D entry.>
+
 ## 🎓 Test yourself
 <details><summary>❓ <A question about this chapter></summary>
 
@@ -442,6 +446,9 @@ Tell it as a story, then show the fix (before and after, side by side) and the p
 
 <A short answer.>
 </details>
+
+## ⚖️ Choices in this concept
+<The T23 box: why this method and not the alternatives, one line each, linking D entries.>
 
 ## 🎓 Test yourself
 <details><summary>❓ <…></summary>
@@ -913,7 +920,45 @@ For `archive/README.md`, the same shape with the columns **File · What it was �
 
 ---
 
+## T23 · The choices box at the end of a chapter or concept
+
+*A recap of every choice the file covered, one line each, so I can revise "why this and not that" in the order I read. It goes near the end of every chapter (T9) and concept (T10), and of a code tour (T7) if the tour made real choices.*
+
+Rules:
+- **One line per choice:** what we chose, what we didn't, and the reason in plain words. A number if there is one.
+- **Every line links its `D` entry** in `07-decisions.md`, where the options and the trade-off are written out. If a choice has no `D` entry yet, write the entry first: the box never holds a reason that exists nowhere else.
+- **Method and theory choices count:** which filter, test, metric, model or data split, not only tools and libraries.
+- 3 to 8 lines. More means the file covers too much.
+- In a chapter about a phase, the same decision may appear in several chapters. Link the same `D` entry each time; don't copy the reasoning.
+
+````markdown
+## ⚖️ Choices in this chapter
+
+*Cover the reasons and say them out loud first. The full answers, with the options and trade-offs, are in ⚖️ [decisions](../07-decisions.md).*
+
+- **<What we chose>, not <the alternative>**: <the reason, in one plain line, with a number if there is one>. → [D4](../07-decisions.md#d4-…)
+- **<…>, not <…>**: <…>. → [D9](../07-decisions.md#d9-…)
+````
+
+Example, from a project that measured braking points in sampled speed data:
+
+```markdown
+- **Find events on the raw samples, not on a smoothed curve**: smoothing moved the braking point by 14–36 m. → [D3](../07-decisions.md#d3-…)
+- **One offset per corner, not stretching laps to match (DTW)**: stretching would erase the very differences being measured. → [D7](../07-decisions.md#d7-…)
+```
+
+---
+
 ## 🆕 What changed
+
+### v2.3 (2026-12-24)
+*From a project whose study notes had every reason in one long "why this, not that" file, but no chapter showed its own choices, so reading chapter by chapter never met them.*
+
+| Change | Why |
+|---|---|
+| **The ⚖️ choices box (T23)** near the end of every chapter and concept | Reasons are best revised where the method is learned, one line each, linking the full decision. |
+| **Method and theory choices are decisions too** (writing guide, `CHRONICLE.md` routine) | Otherwise only tools and libraries get recorded, and the questions a professor asks ("why this filter, this test?") have no answer in the notes. |
+| **`PROMPT-FOR-NEW-PROJECTS.md`** in the kit | My working rules for any project (how to teach me, honesty, git, privacy), to paste into a project's `CLAUDE.md`. |
 
 ### v2.2 (2026-12-20)
 *From looking at a real project after about two weeks on v2.0: 137,793 words of notes (15 hours of reading), 0 chapters, 0 of 45 learning steps ticked, an empty mock-interview log and 11 unanswered "do I agree with Claude's choice?" questions.*
@@ -936,6 +981,6 @@ Three depths of notes, a safe way to merge old notes, surprises first in reports
 
 <div align="center">
 
-📐 **CHRONICLE templates** v2.2 · *used by [`CHRONICLE.md`](CHRONICLE.md)*
+📐 **CHRONICLE templates** v2.3 · *used by [`CHRONICLE.md`](CHRONICLE.md)*
 
 </div>

@@ -2,7 +2,7 @@
 
 *Turn any project into a story **I** can explain, without notes and without Claude.*
 
-`v2.2` · for Claude Code · "I" and "me" mean the project's owner; "you" means Claude
+`v2.3` · for Claude Code · "I" and "me" mean the project's owner; "you" means Claude
 
 | File in this kit | Read it when |
 |---|---|
@@ -11,6 +11,7 @@
 | `CHRONICLE-WRITING.md` | Before the first note you write in a session |
 | `CHRONICLE-TEMPLATES.md` | When you create a file: search for its `## T…` heading and read **only that template** |
 | `check_chronicle.py` | Copied to `chronicle/scripts/` at setup. Checks links and shows what's being neglected |
+| `PROMPT-FOR-NEW-PROJECTS.md` | Not for you: my own working rules, which I paste into a project's `CLAUDE.md` |
 
 ## 🗣️ Things I can say
 
@@ -88,7 +89,7 @@ This is the part that's easy to skip, and the reason the chronicle exists.
 | When | What to do |
 |---|---|
 | ▶️ **Session starts** | Read the roadmap's **Now:** line, the last devlog entry, the problems index and what's due in `practice.md`. Nothing else until it's needed. If commits are newer than the devlog, offer to catch up from `git log`. |
-| 🛠️ **While working** | Record a **problem** (`06`) the moment it appears, with what we expected before we knew better. Record a **decision** (`07`) when it's made. |
+| 🛠️ **While working** | Record a **problem** (`06`) the moment it appears, with what we expected before we knew better. Record a **decision** (`07`) when it's made, including **method and theory choices** (which filter, test, metric, model or data split), not only tools. |
 | ⏹️ **Step ends** | Tick the roadmap and move **Now:**. Write the devlog entry. Update any note the change made false. Run the checker. Report. |
 | 🏁 **Phase ends** | Close the chapter, below. **A phase isn't ✅ in the roadmap until its chapter exists.** |
 | 🔎 **Audit due** | When a phase ends, or at session start if the devlog shows no audit in the last 3 weeks, remind me in one line to say "audit the chronicle". Log each audit in the devlog with its date. |
@@ -157,6 +158,7 @@ Before ending a turn that changed the chronicle, and fully on "audit the chronic
 - [ ] **Now:**, the ticked steps and START_HERE match reality.
 - [ ] Nothing false is left in the notes about the code that changed. Names and paths exist as written.
 - [ ] Every finished phase has a chapter.
+- [ ] Every chapter and concept ends with its choices box (T23), and every line in it links a `D` entry.
 - [ ] Every fixed problem has a cause, a proof and a lesson.
 - [ ] The two questions were asked, and earlier answers are logged.
 - [ ] Nothing is invented, secret, or over its limit.
